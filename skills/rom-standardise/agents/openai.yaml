@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Standards"
+  short_description: "Write and audit clear operational procedures"
+  default_prompt: "Use $rom-standardise to review this procedure and flag unresolved decisions."

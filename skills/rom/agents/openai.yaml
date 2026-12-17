@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Method"
+  short_description: "Turn company strategy into work teams can deliver"
+  default_prompt: "Use $rom to work backwards from our company goal. Help me decide what we need to put in place, who should do what first and how to check progress."

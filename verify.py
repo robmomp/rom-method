@@ -1,0 +1,86 @@
+"""Check local references and exercise installation in a disposable home."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import os
+import re
+import subprocess
+
+repo = Path(__file__).resolve().parent
+skills = [repo / "skills" / name for name in ("rom", "rom-standardise")]
+for doc in repo.rglob("*.md"):
+    for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+        if link.startswith(("https://", "#")):
+            continue
+        target = (doc.parent / link.split("#")[0]).resolve()
+        assert target.is_file(), (doc, target)
+        for package in skills:
+            if package in doc.parents:
+                assert package in target.parents, target
+
+# Every reference and template must be reachable from the installed entrypoint.
+for package in skills:
+    pending = [package / "SKILL.md"]
+    seen = set()
+    while pending:
+        page = pending.pop()
+        if page in seen:
+            continue
+        seen.add(page)
+        for link in re.findall(r"\]\(([^)]+\.md)\)", page.read_text()):
+            target = (page.parent / link).resolve()
+            assert package in target.parents
+            pending.append(target)
+    missing = set(package.rglob("*.md")) - seen
+    assert not missing, missing
+
+skill = skills[0]
+# Require each selection to pair a sourced note with its actual installed tool.
+library = skill / "foundations"
+notes = set(library.glob("*.md")) - {library / "README.md", library / "references.md"}
+tools = set((skill / "frameworks").glob("*.md"))
+selector = (library / "README.md").read_text()
+def sources(page):
+    return set(re.findall(r"\]\((https://[^)]+)\)", page.read_text()))
+
+registered = sources(library / "references.md")
+used = set()
+mapped = set()
+for note in notes:
+    rows = [row for row in selector.splitlines() if f"]({note.name})" in row]
+    assert len(rows) == 1 and sources(note), note
+    used.update(sources(note))
+    targets = {t for t in tools if f"](../frameworks/{t.name})" in rows[0]}
+    assert len(targets) == 1, rows
+    target = targets.pop()
+    assert f"](../frameworks/{target.name})" in note.read_text(), note
+    mapped.add(target)
+assert registered == used and used, registered ^ used
+assert tools == mapped and tools, tools ^ mapped
+print(f"Verified {len(notes)} method routes, {len(mapped)} tools and {len(used)} registered sources.")
+
+with TemporaryDirectory(prefix="rom test ") as home:
+    for skill in skills:
+        flags = [] if skill == skills[0] else ["--standards"]
+        def install(*args, status=0):
+            run = subprocess.run(["sh", str(repo / "install.sh"), *flags, *args],
+                                 cwd=home, env=dict(os.environ, HOME=home),
+                                 capture_output=True, text=True)
+            assert run.returncode == status, run.stderr
+
+        dest = Path(home) / ".agents/skills" / skill.name
+        install()
+        install()
+        (dest / "local.md").write_text("retain me")
+        install(status=1)
+        assert (dest / "local.md").exists()
+        install("--update")
+        assert next(Path(home).glob(f".agents/rom-backups/*/{skill.name}/local.md")).read_text() == "retain me"
+        subprocess.run(["diff", "-qr", str(skill), str(dest)], check=True)
+        dest.rename(dest.with_name(skill.name + "-original"))
+        dest.symlink_to(dest.with_name(skill.name + "-original"))
+        install("--update", status=1)
+        dest.unlink()
+        dest.with_name(skill.name + "-original").rename(dest)
+    for skill in skills:
+        subprocess.run(["diff", "-qr", str(skill), str(Path(home) / ".agents/skills" / skill.name)], check=True)
+print("Both skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
