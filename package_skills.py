@@ -1,10 +1,11 @@
-"""Build one upload ZIP and one standalone chat guide per Rom skill."""
+"""Build the Claude plugin, individual skill ZIPs and standalone chat guides."""
 from collections import deque
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import re
 
-skills = Path(__file__).resolve().parent / "skills"
+repo = Path(__file__).resolve().parent
+skills = repo / "skills"
 local_link = re.compile(r"\]\(([\w./-]+\.md)\)")
 
 
@@ -12,7 +13,7 @@ def anchor(path):
     return path.with_suffix("").as_posix().replace("/", "-").lower()
 
 
-def package(skill, output):
+def package(skill, output, plugin):
     # Include only reachable guides and the calculators they name.
     pending = deque([Path("SKILL.md")])
     pages = {}
@@ -34,7 +35,9 @@ def package(skill, output):
 
     with ZipFile(output / f"{skill.name}.zip", "w", ZIP_DEFLATED) as archive:
         for path in [*pages, *sorted(scripts)]:
-            archive.write(skill / path, skill.name + "/" + path.as_posix())
+            member = skill.name + "/" + path.as_posix()
+            archive.write(skill / path, member)
+            plugin.write(skill / path, "skills/" + member)
 
     # Chat attachments have no file tree or executable helpers.
     body = pages.pop(Path("SKILL.md")).split("\n---\n", 1)[1].strip()
@@ -50,6 +53,11 @@ def package(skill, output):
 if __name__ == "__main__":
     output = Path("dist")
     output.mkdir(exist_ok=True)
-    for entry in sorted(skills.glob("*/SKILL.md")):
-        package(entry.parent, output)
-        print(f"Created {output / entry.parent.name}.zip and {output / entry.parent.name}-guide.md")
+    bundle = output / "rom-method-plugin.zip"
+    with ZipFile(bundle, "w", ZIP_DEFLATED) as plugin:
+        manifest = ".claude-plugin/plugin.json"
+        plugin.write(repo / manifest, manifest)
+        for entry in sorted(skills.glob("*/SKILL.md")):
+            package(entry.parent, output, plugin)
+            print(f"Created {output / entry.parent.name}.zip and {output / entry.parent.name}-guide.md")
+    print(f"Created {bundle}")

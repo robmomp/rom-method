@@ -1,6 +1,7 @@
 """Check local references and exercise installation in a disposable home."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import os
 import re
 import subprocess
@@ -28,6 +29,8 @@ for doc in repo.rglob("*.md"):
 with TemporaryDirectory(prefix="rom packages ") as work:
     subprocess.run([sys.executable, str(repo / "package_skills.py")], cwd=work, check=True)
     output = Path(work) / "dist"
+    manifest = ".claude-plugin/plugin.json"
+    plugin_files = {manifest: repo / manifest}
     for package in skills:
         name = package.name
         entry = (package / "SKILL.md").read_text()
@@ -40,13 +43,21 @@ with TemporaryDirectory(prefix="rom packages ") as work:
             assert set(archive.namelist()) == set(expected), (name, set(archive.namelist()) ^ set(expected))
             for member, source in expected.items():
                 assert archive.read(member) == source.read_bytes(), member
+                plugin_files["skills/" + member] = source
         guide = (output / f"{name}-guide.md").read_text()
         assert guide.startswith(body.strip().splitlines()[0]), name
         links = re.findall(r"\]\(([^)]+)\)", guide)
         anchors = re.findall(r'<a id="([^"]+)"></a>', guide)
         assert len(set(anchors)) == len(anchors) == len(list(package.rglob("*.md"))) - 1, name
         assert {link for link in links if not link.startswith("https://")} == {"#" + a for a in anchors}, name
-print("Verified the standalone guides, internal links and complete skill ZIPs.")
+
+    # Claude discovers each skill directly under skills/ in the plugin archive.
+    with ZipFile(output / "rom-method-plugin.zip") as plugin:
+        assert sorted(plugin.namelist()) == sorted(plugin_files), plugin.namelist()
+        assert json.loads(plugin.read(manifest))["name"] == "rom-method"
+        for member, source in plugin_files.items():
+            assert plugin.read(member) == source.read_bytes(), member
+print("Verified the Claude plugin, standalone guides, internal links and individual ZIPs.")
 
 skill = skills[0]
 # Require each selection to pair a sourced note with its actual installed tool.

@@ -1,0 +1,9 @@
+{
+  "name": "rom-method",
+  "version": "1.0.0",
+  "description": "Seven Rom skills for delivery planning, procedures, pricing, cash flow, waiting times, decision rights and meetings.",
+  "author": {
+    "name": "Rom"
+  },
+  "homepage": "https://github.com/robmomp/rom-method"
+}
