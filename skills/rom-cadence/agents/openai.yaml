@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Cadence"
+  short_description: "Design and audit recurring meetings and performance reviews"
+  default_prompt: "Use $rom-cadence to review our recurring meetings, identify decisions that wait too long and suggest what we can handle asynchronously."

@@ -6,7 +6,7 @@ import re
 import subprocess
 
 repo = Path(__file__).resolve().parent
-skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue", "rom-cash-cycle")]
+skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue", "rom-cash-cycle", "rom-org", "rom-cadence")]
 for doc in repo.rglob("*.md"):
     for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
         if link.startswith(("https://", "#")):
@@ -60,7 +60,7 @@ print(f"Verified {len(notes)} method routes, {len(mapped)} tools and {len(used)}
 
 with TemporaryDirectory(prefix="rom test ") as home:
     for skill in skills:
-        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"], "rom-queue": ["--queue"], "rom-cash-cycle": ["--cash-cycle"]}[skill.name]
+        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"], "rom-queue": ["--queue"], "rom-cash-cycle": ["--cash-cycle"], "rom-org": ["--org"], "rom-cadence": ["--cadence"]}[skill.name]
         def install(*args, status=0):
             run = subprocess.run(["sh", str(repo / "install.sh"), *flags, *args],
                                  cwd=home, env=dict(os.environ, HOME=home),
@@ -83,7 +83,7 @@ with TemporaryDirectory(prefix="rom test ") as home:
         dest.with_name(skill.name + "-original").rename(dest)
     for skill in skills:
         subprocess.run(["diff", "-qr", str(skill), str(Path(home) / ".agents/skills" / skill.name)], check=True)
-print("All five skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
+print("All seven skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
 
 # Check the queue calculator against single-server and pooled analytic cases.
 from math import isclose

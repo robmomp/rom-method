@@ -4,13 +4,15 @@ name=rom
 if [ "${1:-}" = --standards ]; then name=rom-standardise; shift
 elif [ "${1:-}" = --break-even ]; then name=rom-break-even; shift
 elif [ "${1:-}" = --queue ]; then name=rom-queue; shift
-elif [ "${1:-}" = --cash-cycle ]; then name=rom-cash-cycle; shift; fi
+elif [ "${1:-}" = --cash-cycle ]; then name=rom-cash-cycle; shift
+elif [ "${1:-}" = --org ]; then name=rom-org; shift
+elif [ "${1:-}" = --cadence ]; then name=rom-cadence; shift; fi
 src=$(CDPATH='' cd "$(dirname "$0")/skills/$name" && pwd -P)
 root="${HOME:?}/.agents/skills"
 dest="$root/$name"
 case "$*" in
   ""|--update) ;;
-  *) echo "Usage: sh install.sh [--standards | --break-even | --queue | --cash-cycle] [--update]" >&2; exit 2 ;;
+  *) echo "Usage: sh install.sh [--standards | --break-even | --queue | --cash-cycle | --org | --cadence] [--update]" >&2; exit 2 ;;
 esac
 mkdir -p "$root"
 if [ -L "$dest" ]; then echo "Refusing to replace a symlink" >&2; exit 1; fi

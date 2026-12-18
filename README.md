@@ -113,3 +113,15 @@ Install with `npx skills add robmomp/rom-method --skill rom-queue` or run `sh in
 Use [Rom Cash Cycle](skills/rom-cash-cycle/SKILL.md) to forecast working capital and identify when profitable orders could leave a cash shortfall. The [calculator](skills/rom-cash-cycle/scripts/cash.py) uses the Python 3 standard library.
 
 Install with `npx skills add robmomp/rom-method --skill rom-cash-cycle` or run `sh install.sh --cash-cycle` from this checkout.
+
+## Rom Org
+
+Use [Rom Org](skills/rom-org/SKILL.md) to trace approvals, clarify who owns the outcome and test what happens when the founder is away.
+
+Install with `npx skills add robmomp/rom-method --skill rom-org` or run `sh install.sh --org` from this checkout.
+
+## Rom Cadence
+
+Use [Rom Cadence](skills/rom-cadence/SKILL.md) to review recurring meetings, compare time commitments and decide how urgent issues reach the right person.
+
+Install with `npx skills add robmomp/rom-method --skill rom-cadence` or run `sh install.sh --cadence` from this checkout.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Org"
+  short_description: "Clarify decision rights, ownership and reporting lines"
+  default_prompt: "Use $rom-org to identify which decisions depend on the founder and propose a safe delegation trial."

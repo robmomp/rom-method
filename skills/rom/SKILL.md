@@ -41,6 +41,8 @@ Use Understand → Observe → Diagnose → Decide → Transform → Evolve as r
 - For pricing or investment decisions, use $rom-break-even if installed to test how much volume or savings would justify the change.
 - When ready work queues for people or machines, use $rom-queue if installed to compare delays and capacity options.
 - For growth or large orders, use $rom-cash-cycle if installed to test when receipts and payments could leave a funding gap.
+- When ownership or approval authority is unclear, use $rom-org if installed to test delegation and reporting lines.
+- When decisions wait for meetings or follow-up fails, use $rom-cadence if installed to review the operating rhythm.
 - Before hiring, check where time goes. Test another explanation for the delay. Before automating a step, find out why it exists and who handles mistakes.
 - Compare leaving things alone, changing how the team works and changing tools. Check who has time, who decides and what information they need. Use the [process playbook](references/process.md) when the work itself is the problem.
 - Name who decides next, what to test, what to protect and when to stop. Use the [roadmap](assets/roadmap.md) for a 90-day plan. Keep proposed work distinct from completed work.
