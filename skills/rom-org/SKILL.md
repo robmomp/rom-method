@@ -1,6 +1,6 @@
 ---
 name: rom-org
-description: Use Rom for organisational design when decisions stall, ownership overlaps, teams depend on a founder, or growth strains reporting lines. Map authority and test delegation. For routine procedure writing use rom-standardise.
+description: Use Rom Org to map decision rights, clarify ownership, test delegation and review reporting lines when approvals stall or teams depend on a founder. For procedures, prefer Rom Standards if available.
 ---
 
 # Rom Org

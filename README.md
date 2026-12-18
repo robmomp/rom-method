@@ -4,6 +4,36 @@ Rom is a free, practical guide for operators — anyone responsible for turning 
 
 You might be opening new markets, improving margins or preparing for growth. Rom helps you work out what the company needs to do differently, put the right people, processes and tools in place, and run the work across teams.
 
+## Use Rom with an AI assistant
+
+Each of the seven [Agent Skills](https://agentskills.io/specification) works on its own. Start with **Rom** (`rom`) for a company goal or **Rom Standards** (`rom-standardise`) for procedures. Once your assistant has the skill, ask in plain English. Try this fictional example.
+
+> Use Rom. Our studio wants to supply schools while keeping our retail range available. What needs to be ready before we sign a contract?
+
+### In a chat
+
+A project install only applies to that workspace. Add the skill separately in your chat app. If your assistant can access this repository and create files, you can ask it directly.
+
+> Package the `skills/rom` folder as a ZIP for upload. Keep the top-level `rom` folder and all its references and templates. Give me the ZIP to download.
+
+- **Claude** — [Upload and enable the skill in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Use one ZIP per skill. The core ZIP should contain `rom/SKILL.md` and its supporting files.
+- **ChatGPT** — If your workspace offers [skill uploads](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use its Skills menu. Otherwise use the attachment option below.
+- **Any assistant that reads text** — Attach the standalone Markdown guide described below or paste the relevant sections. Ask it to use the attached guide for your decision. If it can read folders, point it to [SKILL.md](skills/rom/SKILL.md) and keep the rest of that skill folder alongside it.
+
+To prepare the files yourself, download this branch using **Code → Download ZIP** and unzip it. Inside `skills`, compress just the folder you want. Or run `python3 package_skills.py` from the repository root to build all seven ZIPs and guides in `dist/`. Choose `rom.zip` for a skill upload or `rom-guide.md` for a chat attachment. Keep your own business plan in a separate `ROM.md` file.
+
+### In a project
+
+For Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and [other supported agents](https://github.com/vercel-labs/skills#supported-agents), run the following in your project and choose the skills and agents you use.
+
+```sh
+npx skills add robmomp/rom-method
+```
+
+Add `--skill rom` for the core alone or `--skill '*'` for all seven. For a manual install, copy the complete skill folder into the directory your agent watches. On macOS or Linux, `sh install.sh` from this checkout copies the core to `~/.agents/skills/rom` for agents that read that directory.
+
+Start a new session and check the skill list if the app has one. If the assistant cannot find Rom, select the skill by its folder name or point it to the installed `SKILL.md`. The `agents/openai.yaml` files supply optional Codex menu prompts. All shared instructions live in Markdown and the three Python calculators are optional.
+
 ## Start with the ambition
 
 Fictional example. A pottery studio wants to supply schools alongside its retail business. Can it fill both sets of orders with its existing kilns? Start by checking how many finished pieces each firing produces.
@@ -33,29 +63,25 @@ Rom grew out of operational practice. Version 2.1 connects its six questions to 
 | Which option pays for itself? | [Operational economics](skills/rom/frameworks/operational-economics.md) |
 | Can we hand over safely? | [Independence assessment](skills/rom/frameworks/independence-assessment.md) |
 
-## Use Rom on your own or with an AI assistant
+## More prompts to try
 
 Use the [method](skills/rom/references/method.md), [diagnostic](skills/rom/references/diagnostic.md) and [field guide](skills/rom/references/field-guide.md) directly, or install the self-contained skill. No API keys, account connections or background jobs are required by the skill.
 
-From this checkout on macOS or Linux run `sh install.sh`. Open a new Codex session in a private business folder. Try one of these prompts.
-
-**Company goal**
-
-> $rom Our studio wants to supply schools while keeping our retail range available. What needs to be ready before we sign a contract?
+These prompts are fictional. Attach any plan or results the assistant needs.
 
 **Interview**
 
-> $rom Our museum wants to digitise fragile posters. Interview me about the risks before suggesting equipment.
+> Use Rom. Our museum wants to digitise fragile posters. Interview me about the risks before suggesting equipment.
 
 **Plan**
 
-> $rom Build a 90-day plan for a seed library to introduce self-service returns. Flag assumptions and save the plan as ROM.md.
+> Use Rom. Build a 90-day plan for a seed library to introduce self-service returns. Flag assumptions and give me a plan I can save as ROM.md.
 
 **Review**
 
-> $rom Compare our repair workshop’s trial with the targets in ROM.md. Which changes should we keep?
+> Use Rom. Compare our repair workshop’s trial with the targets in ROM.md. Which changes should we keep?
 
-To use another agent, give it the complete skills/rom folder and ask it to follow SKILL.md. Keep client information in a separate private workspace for each business. Only supply evidence you are authorised to use.
+Keep client information in a separate private workspace for each business. Only supply evidence you are authorised to use.
 
 ## What a useful result looks like
 
@@ -70,27 +96,17 @@ The [museum example](examples/posters.md) tests a purchase before committing fun
 
 ## Rom Standards · 1.0.0
 
-Use **$rom-standardise** separately to write or check instructions for recurring work.
+Use [Rom Standards](skills/rom-standardise/SKILL.md) to write or check instructions for recurring work.
 
-Run `sh install.sh --standards` from the checkout. To upgrade this module alone run `sh install.sh --standards --update`. In a new session try these prompts with a procedure or transcript attached.
+Install with `npx skills add robmomp/rom-method --skill rom-standardise` or run `sh install.sh --standards` from this checkout. Try these prompts with a procedure or transcript attached.
 
-> $rom-standardise Turn these notes into an SOP. Separate agreed rules from suggestions.
+> Use Rom Standards. Turn these notes into an SOP. Separate agreed rules from suggestions.
 
-> $rom-standardise Audit this handover. What happens if nobody accepts it?
+> Use Rom Standards. Audit this handover. What happens if nobody accepts it?
 
-> $rom-standardise What can an AI assistant safely draft, and what needs human approval?
+> Use Rom Standards. What can an AI assistant safely draft, and what needs human approval?
 
 Read the [seven standards](skills/rom-standardise/standards/index.md), [glossary](skills/rom-standardise/standards/glossary.md), [procedure template](skills/rom-standardise/assets/procedure.md), [audit template](skills/rom-standardise/assets/audit.md) and [worked example](skills/rom-standardise/examples/handover.md). The complete portable module lives in `skills/rom-standardise`. Review changes with the authorised owner before use.
-
-## Publishing rules
-
-All scenarios and test prompts must be independently fictional. Never adapt real work or meeting material. Read the [public repository rule](CONTRIBUTING.md) before sharing changes.
-
-## Maintain Rom Method
-
-Version 2.1.0. Run `sh install.sh --update` after reviewing changes. The installer by default copies only skills/rom into ~/.agents/skills/rom and moves a differing previous copy to ~/.agents/rom-backups. To revert, move the current skill out of the skills directory and restore the previous rom folder from the printed backup path.
-
-Run `python3 verify.py` for packaging checks in a temporary home. Use the [behaviour scenarios](evaluations.md) to evaluate judgement separately. Examples are fictional. The skill does not implement decisions or monitor a business automatically.
 
 ## Rom Break-even
 
@@ -98,7 +114,7 @@ Use [Rom Break-even](skills/rom-break-even/SKILL.md) to check how much sales vol
 
 Install with `npx skills add robmomp/rom-method --skill rom-break-even` or run `sh install.sh --break-even` from this checkout.
 
-> $rom-break-even How many extra orders would cover a new hire? Include training costs and check whether we have enough demand.
+> Use Rom Break-even. How many extra orders would cover a new hire? Include training costs and check whether we have enough demand.
 
 The optional [volume calculator](skills/rom-break-even/scripts/volume.py) uses Python 3 and the standard library.
 
@@ -108,11 +124,15 @@ Use [Rom Queue](skills/rom-queue/SKILL.md) to estimate waiting times and compare
 
 Install with `npx skills add robmomp/rom-method --skill rom-queue` or run `sh install.sh --queue` from this checkout.
 
+> Use Rom Queue. How would staggered appointments affect the wait for a repair?
+
 ## Rom Cash Cycle
 
 Use [Rom Cash Cycle](skills/rom-cash-cycle/SKILL.md) to forecast working capital and identify when profitable orders could leave a cash shortfall. The [calculator](skills/rom-cash-cycle/scripts/cash.py) uses the Python 3 standard library.
 
 Install with `npx skills add robmomp/rom-method --skill rom-cash-cycle` or run `sh install.sh --cash-cycle` from this checkout.
+
+> Use Rom Cash Cycle. Can we pay our suppliers if our largest customer pays a month late?
 
 ## Rom Org
 
@@ -120,8 +140,22 @@ Use [Rom Org](skills/rom-org/SKILL.md) to trace approvals, clarify who owns the 
 
 Install with `npx skills add robmomp/rom-method --skill rom-org` or run `sh install.sh --org` from this checkout.
 
+> Use Rom Org. Which decisions would stall if the founder took a week off?
+
 ## Rom Cadence
 
 Use [Rom Cadence](skills/rom-cadence/SKILL.md) to review recurring meetings, compare time commitments and decide how urgent issues reach the right person.
 
 Install with `npx skills add robmomp/rom-method --skill rom-cadence` or run `sh install.sh --cadence` from this checkout.
+
+> Use Rom Cadence. Which weekly updates could we share in writing without delaying decisions?
+
+## Publishing rules
+
+All scenarios and test prompts must be independently fictional. Never adapt real work or meeting material. Read the [public repository rule](CONTRIBUTING.md) before sharing changes.
+
+## Maintain Rom Method
+
+Version 2.1.0. For shell installs, run `sh install.sh --update` after reviewing changes. For a specialist, keep its flag before `--update`, as in `sh install.sh --standards --update`. The installer by default copies only skills/rom into ~/.agents/skills/rom and moves a differing previous copy to ~/.agents/rom-backups. To revert, move the current skill out of the skills directory and restore the previous rom folder from the printed backup path.
+
+Run `python3 verify.py` for packaging checks in a temporary home. Use the [behaviour scenarios](evaluations.md) to evaluate judgement separately. Examples are fictional. The skill does not implement decisions or monitor a business automatically.

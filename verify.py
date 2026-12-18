@@ -4,11 +4,18 @@ from tempfile import TemporaryDirectory
 import os
 import re
 import subprocess
+import sys
+from zipfile import ZipFile
 
 repo = Path(__file__).resolve().parent
 skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue", "rom-cash-cycle", "rom-org", "rom-cadence")]
+shortcut = re.compile(r"\$rom\b")
 for doc in repo.rglob("*.md"):
-    for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
+    if repo / "dist" in doc.parents:
+        continue
+    text = doc.read_text(encoding="utf-8")
+    assert not shortcut.search(text), f"Use plain language in {doc}"
+    for link in re.findall(r"\]\(([^)]+)\)", text):
         if link.startswith(("https://", "#")):
             continue
         target = (doc.parent / link.split("#")[0]).resolve()
@@ -17,21 +24,29 @@ for doc in repo.rglob("*.md"):
             if package in doc.parents:
                 assert package in target.parents, target
 
-# Every reference and template must be reachable from the installed entrypoint.
-for package in skills:
-    pending = [package / "SKILL.md"]
-    seen = set()
-    while pending:
-        page = pending.pop()
-        if page in seen:
-            continue
-        seen.add(page)
-        for link in re.findall(r"\]\(([^)]+\.md)\)", page.read_text()):
-            target = (page.parent / link).resolve()
-            assert package in target.parents
-            pending.append(target)
-    missing = set(package.rglob("*.md")) - seen
-    assert not missing, missing
+# Check the actual deliverables without relying on vendor metadata or a project.
+with TemporaryDirectory(prefix="rom packages ") as work:
+    subprocess.run([sys.executable, str(repo / "package_skills.py")], cwd=work, check=True)
+    output = Path(work) / "dist"
+    for package in skills:
+        name = package.name
+        entry = (package / "SKILL.md").read_text()
+        metadata, body = entry.split("\n---\n", 1)
+        assert metadata.startswith("---\n") and f"name: {name}" in metadata.splitlines(), package
+        assert re.search(r"^description: \S.{0,1023}$", metadata, re.M), package
+        expected = {p.relative_to(package.parent).as_posix(): p
+                    for pattern in ("*.md", "scripts/*.py") for p in package.rglob(pattern)}
+        with ZipFile(output / f"{name}.zip") as archive:
+            assert set(archive.namelist()) == set(expected), (name, set(archive.namelist()) ^ set(expected))
+            for member, source in expected.items():
+                assert archive.read(member) == source.read_bytes(), member
+        guide = (output / f"{name}-guide.md").read_text()
+        assert guide.startswith(body.strip().splitlines()[0]), name
+        links = re.findall(r"\]\(([^)]+)\)", guide)
+        anchors = re.findall(r'<a id="([^"]+)"></a>', guide)
+        assert len(set(anchors)) == len(anchors) == len(list(package.rglob("*.md"))) - 1, name
+        assert {link for link in links if not link.startswith("https://")} == {"#" + a for a in anchors}, name
+print("Verified the standalone guides, internal links and complete skill ZIPs.")
 
 skill = skills[0]
 # Require each selection to pair a sourced note with its actual installed tool.
@@ -66,6 +81,7 @@ with TemporaryDirectory(prefix="rom test ") as home:
                                  cwd=home, env=dict(os.environ, HOME=home),
                                  capture_output=True, text=True)
             assert run.returncode == status, run.stderr
+            assert not shortcut.search(run.stdout), run.stdout
 
         dest = Path(home) / ".agents/skills" / skill.name
         install()

@@ -1,6 +1,6 @@
 ---
 name: rom-cadence
-description: Design or audit a team's operating rhythm with Rom. Use for recurring meetings, management reviews, planning cycles, slow escalations, missed follow-ups and replacing status meetings with written updates. Exclude routine calendar scheduling and standalone meeting summaries.
+description: Use Rom Cadence to design or audit recurring meetings, management reviews, planning cycles, escalations, follow-ups and written updates. Exclude calendar scheduling and standalone meeting summaries.
 ---
 
 # Rom Cadence
@@ -11,7 +11,7 @@ Start with the decision, outcome or relationship that needs attention. Answer na
 
 Use available calendars, agendas, notes and action records within scope. Distinguish scheduled time from actual attendance and evidence from proposals. If records are thin, offer a provisional design and name the missing fact most likely to change it.
 
-Trace a recent issue from first signal to decision, action and verified result. Check what happened when it arrived just after a meeting. Identify repeated discussions, missing participants, stale inputs, overlapping agendas and actions that nobody checked. If authority is unclear, use $rom-org when available to resolve who can decide.
+Trace a recent issue from first signal to decision, action and verified result. Check what happened when it arrived just after a meeting. Identify repeated discussions, missing participants, stale inputs, overlapping agendas and actions that nobody checked. If authority is unclear, use Rom Org (`rom-org`) when available to resolve who can decide.
 
 For each recurring meeting recommend keeping, changing, merging, moving to written updates or stopping it. Flag missing reviews only where a real need goes unmet. Preserve confidential conversations, required oversight and opportunities for challenge. For written updates specify where to post, who responds, by when and what triggers a conversation.
 
