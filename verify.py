@@ -6,7 +6,7 @@ import re
 import subprocess
 
 repo = Path(__file__).resolve().parent
-skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even")]
+skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue")]
 for doc in repo.rglob("*.md"):
     for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
         if link.startswith(("https://", "#")):
@@ -60,7 +60,7 @@ print(f"Verified {len(notes)} method routes, {len(mapped)} tools and {len(used)}
 
 with TemporaryDirectory(prefix="rom test ") as home:
     for skill in skills:
-        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"]}[skill.name]
+        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"], "rom-queue": ["--queue"]}[skill.name]
         def install(*args, status=0):
             run = subprocess.run(["sh", str(repo / "install.sh"), *flags, *args],
                                  cwd=home, env=dict(os.environ, HOME=home),
@@ -83,4 +83,19 @@ with TemporaryDirectory(prefix="rom test ") as home:
         dest.with_name(skill.name + "-original").rename(dest)
     for skill in skills:
         subprocess.run(["diff", "-qr", str(skill), str(Path(home) / ".agents/skills" / skill.name)], check=True)
-print("All three skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
+print("All four skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
+
+# Check the queue calculator against single-server and pooled analytic cases.
+from math import isclose
+from runpy import run_path
+
+estimate = run_path(str(repo / "skills/rom-queue/scripts/wait.py"))["estimate"]
+for rate, workers, cv, expected in [(0, 1, 1, 0), (3, 1, 1, 18), (4, 1, 1, 48),
+                                    (4, 1, 0, 24), (5, 2, 1, 4)]:
+    result = estimate(rate, 12, workers, cv, 1)
+    assert isclose(result["wait_minutes"], expected)
+    assert isclose(result["jobs_waiting"], rate * expected / 60)
+    assert isclose(result["total_minutes"], expected + 12)
+for rate in (5, 6):
+    assert "wait_minutes" not in estimate(rate, 12, 1, 1, 1)
+print("Verified queue estimates and saturation handling.")

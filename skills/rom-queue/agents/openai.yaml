@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Queue"
+  short_description: "Estimate waiting times and capacity before queues build"
+  default_prompt: "Use $rom-queue to estimate how long work waits, compare capacity options and test our service target."

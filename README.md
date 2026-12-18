@@ -101,3 +101,9 @@ Install with `npx skills add robmomp/rom-method --skill rom-break-even` or run `
 > $rom-break-even How many extra orders would cover a new hire? Include training costs and check whether we have enough demand.
 
 The optional [volume calculator](skills/rom-break-even/scripts/volume.py) uses Python 3 and the standard library.
+
+## Rom Queue
+
+Use [Rom Queue](skills/rom-queue/SKILL.md) to estimate waiting times and compare staffing, scheduling and variability. The [calculator](skills/rom-queue/scripts/wait.py) uses the Python 3 standard library.
+
+Install with `npx skills add robmomp/rom-method --skill rom-queue` or run `sh install.sh --queue` from this checkout.
