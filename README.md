@@ -4,27 +4,39 @@ Rom is a free, practical guide for operators — anyone responsible for turning 
 
 You might be opening new markets, improving margins or preparing for growth. Rom helps you work out what the company needs to do differently, put the right people, processes and tools in place, and run the work across teams.
 
-## Use Rom with an AI assistant
+## Download the skills
 
-Each of the seven [Agent Skills](https://agentskills.io/specification) works on its own. Start with **Rom** (`rom`) for a company goal or **Rom Standards** (`rom-standardise`) for procedures. Once your assistant has the skill, ask in plain English. Try this fictional example.
+Start with **[Rom Method (ZIP)](https://github.com/robmomp/rom-method/releases/latest/download/rom.zip)** for a company goal or **[Rom Standards (ZIP)](https://github.com/robmomp/rom-method/releases/latest/download/rom-standardise.zip)** for a procedure. Each skill works on its own. You can upload it without running any commands.
+
+### In Claude
+
+1. Download one ZIP from the table and **keep it zipped**.
+2. Open [Claude Plugins](https://claude.ai/plugins), choose **Add → Upload plugin** and select the ZIP. If you see **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**.
+3. Enable the skill and ask for it by name. Repeat for any other skills you want.
+
+| Skill | Use it to | Claude upload | Chat attachment |
+| --- | --- | --- |
+| **Rom Method** | Turn a company goal into a delivery plan | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-guide.md) |
+| **Rom Standards** | Write or audit a procedure or handover | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-standardise.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-standardise-guide.md) |
+| **Rom Break-even** | Check whether a price change or investment pays off | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-break-even.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-break-even-guide.md) |
+| **Rom Cash Cycle** | Find cash shortfalls before taking on more work | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-cash-cycle.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-cash-cycle-guide.md) |
+| **Rom Queue** | Estimate waiting times and compare staffing options | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-queue.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-queue-guide.md) |
+| **Rom Org** | Clarify who can make a decision | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-org.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-org-guide.md) |
+| **Rom Cadence** | Improve meetings and follow-up | [Download ZIP](https://github.com/robmomp/rom-method/releases/latest/download/rom-cadence.zip) | [Markdown](https://github.com/robmomp/rom-method/releases/latest/download/rom-cadence-guide.md) |
+
+If skill uploads are unavailable, see [Claude’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) or attach the Markdown guide to a chat. The ZIPs for Break-even, Cash Cycle and Queue include optional Python calculators.
+
+Try this fictional example with Rom Method.
 
 > Use Rom. Our studio wants to supply schools while keeping our retail range available. What needs to be ready before we sign a contract?
 
-### In a chat
+### In other chat apps
 
-A project install only applies to that workspace. Add the skill separately in your chat app. If your assistant can access this repository and create files, you can ask it directly.
-
-> Package the `skills/rom` folder as a ZIP for upload. Keep the top-level `rom` folder and all its references and templates. Give me the ZIP to download.
-
-- **Claude** — [Upload and enable the skill in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Use one ZIP per skill. The core ZIP should contain `rom/SKILL.md` and its supporting files.
-- **ChatGPT** — If your workspace offers [skill uploads](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), use its Skills menu. Otherwise use the attachment option below.
-- **Any assistant that reads text** — Attach the standalone Markdown guide described below or paste the relevant sections. Ask it to use the attached guide for your decision. If it can read folders, point it to [SKILL.md](skills/rom/SKILL.md) and keep the rest of that skill folder alongside it.
-
-To prepare the files yourself, download this branch using **Code → Download ZIP** and unzip it. Inside `skills`, compress just the folder you want. Or run `python3 package_skills.py` from the repository root to build all seven ZIPs and guides in `dist/`. Choose `rom.zip` for a skill upload or `rom-guide.md` for a chat attachment. Keep your own business plan in a separate `ROM.md` file.
+In ChatGPT, use the Skills menu if your workspace supports [skill uploads](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). In any assistant that reads text, attach the Markdown guide or paste the relevant sections and ask it to use them. Each guide includes the skill’s references and templates. Keep your own business plan in a separate `ROM.md` file.
 
 ### In a project
 
-For Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and [other supported agents](https://github.com/vercel-labs/skills#supported-agents), run the following in your project and choose the skills and agents you use.
+Project installs are separate from chat uploads. To install [Agent Skills](https://agentskills.io/specification) for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot or [another supported agent](https://github.com/vercel-labs/skills#supported-agents), run this command in your project and choose the skills and agents you use.
 
 ```sh
 npx skills add robmomp/rom-method
@@ -158,4 +170,6 @@ All scenarios and test prompts must be independently fictional. Never adapt real
 
 Version 2.1.0. For shell installs, run `sh install.sh --update` after reviewing changes. For a specialist, keep its flag before `--update`, as in `sh install.sh --standards --update`. The installer by default copies only skills/rom into ~/.agents/skills/rom and moves a differing previous copy to ~/.agents/rom-backups. To revert, move the current skill out of the skills directory and restore the previous rom folder from the printed backup path.
 
-Run `python3 verify.py` for packaging checks in a temporary home. Use the [behaviour scenarios](evaluations.md) to evaluate judgement separately. Examples are fictional. The skill does not implement decisions or monitor a business automatically.
+Run `python3 verify.py` for packaging checks in a temporary home. To refresh the [public downloads](https://github.com/robmomp/rom-method/releases/latest), run `python3 package_skills.py` in a clean checkout and attach each ZIP and Markdown guide from `dist/` to the next GitHub release. Keep the filenames stable so the links above keep working.
+
+Use the [behaviour scenarios](evaluations.md) to evaluate judgement separately. Examples are fictional. The skill does not implement decisions or monitor a business automatically.
