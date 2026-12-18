@@ -13,6 +13,23 @@ Define the alternative to acting, currency, time horizon, customer segment and u
 
 Unit contribution = net unit price − variable unit cost. Contribution margin = unit contribution / net unit price. Operating profit = total contribution − fixed operating costs. Keep cash timing separate from accounting profit.
 
+## Where the pricing method comes from
+
+When explaining a price change, show how contribution per sale changes and why that changes the volume required. This is break-even sales analysis, an application of cost–volume–profit analysis. The target here is the original operating profit, which may be above or below zero. [Andreas Hinterhuber, What every manager should know about pricing, p. 3](https://publications.pricingsociety.com/wp-content/uploads/2023/10/Pricing_What_Every_Manager_Should_Know.pdf#page=3) attributes the formula to Smith and Nagle (1994).
+
+A separate illustration explains the interest in pricing. In [Managing Price, Gaining Profit (1992), Exhibit 1](https://hbr.org/1992/09/managing-price-gaining-profit), McKinsey’s Michael Marn and Robert Rosiello modelled the average economics of 2,463 companies. Raising price 1% at constant volume increased operating profit 11.1% in that model. Increasing volume 1% at constant price raised it 3.3%. An extra sale incurs variable costs while a price increase on an existing sale can contribute the full increase. Never use these historical sensitivities as a forecast for a particular business.
+
+## Derive the sales threshold
+
+Let P be the original unit price, C the variable unit cost, Q the original quantity and F fixed costs. Set m = (P − C)/P. Express the price rise r and the fraction of volume lost x as decimals. Assume unchanged unit costs, mix and fixed costs.
+
+1. Original operating profit is Q × P × m − F.
+2. The new contribution per sale is P × (1 + r) − C = P × (m + r). New profit is Q × (1 − x) × P × (m + r) − F.
+3. Equate profits. Cancel F and divide by Q × P. This gives (1 − x) × (m + r) = m.
+4. Keep m/(m + r) of sales. The fraction you can lose is x = 1 − m/(m + r) = r/(m + r). Round required units up before subtracting them from the original quantity.
+
+A thinner starting margin makes the same price rise a larger proportional gain in contribution. For a discount d, replace r with −d. The negative loss means extra volume is required, provided the new contribution stays positive.
+
 ## Choose the relevant test
 
 - **Pricing and discounts.** With positive starting contribution margin m and unchanged unit costs, fixed costs and mix, a price rise r permits a volume loss of r/(m+r). A discount d requires volume growth of d/(m−d). If d ≥ m, no finite positive volume restores the original contribution. Use decimal rates against the original price. Fictional example. At a 36% margin a 9% rise permits 20% volume loss, while a 9% discount requires one third more volume.
