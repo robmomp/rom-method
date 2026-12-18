@@ -6,7 +6,7 @@ import re
 import subprocess
 
 repo = Path(__file__).resolve().parent
-skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue")]
+skills = [repo / "skills" / name for name in ("rom", "rom-standardise", "rom-break-even", "rom-queue", "rom-cash-cycle")]
 for doc in repo.rglob("*.md"):
     for link in re.findall(r"\]\(([^)]+)\)", doc.read_text()):
         if link.startswith(("https://", "#")):
@@ -60,7 +60,7 @@ print(f"Verified {len(notes)} method routes, {len(mapped)} tools and {len(used)}
 
 with TemporaryDirectory(prefix="rom test ") as home:
     for skill in skills:
-        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"], "rom-queue": ["--queue"]}[skill.name]
+        flags = {"rom": [], "rom-standardise": ["--standards"], "rom-break-even": ["--break-even"], "rom-queue": ["--queue"], "rom-cash-cycle": ["--cash-cycle"]}[skill.name]
         def install(*args, status=0):
             run = subprocess.run(["sh", str(repo / "install.sh"), *flags, *args],
                                  cwd=home, env=dict(os.environ, HOME=home),
@@ -83,7 +83,7 @@ with TemporaryDirectory(prefix="rom test ") as home:
         dest.with_name(skill.name + "-original").rename(dest)
     for skill in skills:
         subprocess.run(["diff", "-qr", str(skill), str(Path(home) / ".agents/skills" / skill.name)], check=True)
-print("All four skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
+print("All five skills passed link, coverage, installation, conflict, backup, update, symlink and coexistence checks.")
 
 # Check the queue calculator against single-server and pooled analytic cases.
 from math import isclose
@@ -99,3 +99,12 @@ for rate, workers, cv, expected in [(0, 1, 1, 0), (3, 1, 1, 18), (4, 1, 1, 48),
 for rate in (5, 6):
     assert "wait_minutes" not in estimate(rate, 12, 1, 1, 1)
 print("Verified queue estimates and saturation handling.")
+
+forecast = run_path(str(repo / "skills/rom-cash-cycle/scripts/cash.py"))["forecast"]
+steady = forecast(500, 3000, 0, 40, 900, 15, 20, 10)
+assert steady[0]["working_capital"] == 2300 and steady[-1]["cash"] == 4100
+delayed = forecast(0, 3000, 10, 20, 500, 0, 45, 0)
+assert delayed[0]["profit"] == 160 and delayed[0]["cash"] == -140
+assert delayed[1]["receipts"] == 3150
+assert forecast(0, 3000, 0, 20, 600, 0, 0, 30)[0]["working_capital"] == -2400
+print("Verified cash timing, profit and operating working capital.")

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Cash Cycle"
+  short_description: "Forecast cash shortfalls as sales and working capital grow"
+  default_prompt: "Use $rom-cash-cycle to estimate when growth could exhaust our cash and compare changes to collections, stock and supplier terms."

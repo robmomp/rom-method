@@ -107,3 +107,9 @@ The optional [volume calculator](skills/rom-break-even/scripts/volume.py) uses P
 Use [Rom Queue](skills/rom-queue/SKILL.md) to estimate waiting times and compare staffing, scheduling and variability. The [calculator](skills/rom-queue/scripts/wait.py) uses the Python 3 standard library.
 
 Install with `npx skills add robmomp/rom-method --skill rom-queue` or run `sh install.sh --queue` from this checkout.
+
+## Rom Cash Cycle
+
+Use [Rom Cash Cycle](skills/rom-cash-cycle/SKILL.md) to forecast working capital and identify when profitable orders could leave a cash shortfall. The [calculator](skills/rom-cash-cycle/scripts/cash.py) uses the Python 3 standard library.
+
+Install with `npx skills add robmomp/rom-method --skill rom-cash-cycle` or run `sh install.sh --cash-cycle` from this checkout.
