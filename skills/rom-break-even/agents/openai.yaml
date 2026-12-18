@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rom Break-even"
+  short_description: "Test pricing, growth and investment break-even points"
+  default_prompt: "Use $rom-break-even to calculate what must be true for this decision to pay off and what could reverse it."

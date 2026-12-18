@@ -91,3 +91,13 @@ All scenarios and test prompts must be independently fictional. Never adapt real
 Version 2.1.0. Run `sh install.sh --update` after reviewing changes. The installer by default copies only skills/rom into ~/.agents/skills/rom and moves a differing previous copy to ~/.agents/rom-backups. To revert, move the current skill out of the skills directory and restore the previous rom folder from the printed backup path.
 
 Run `python3 verify.py` for packaging checks in a temporary home. Use the [behaviour scenarios](evaluations.md) to evaluate judgement separately. Examples are fictional. The skill does not implement decisions or monitor a business automatically.
+
+## Rom Break-even
+
+Use [Rom Break-even](skills/rom-break-even/SKILL.md) to check how much sales volume, contribution or cash savings a change needs to pay off.
+
+Install with `npx skills add robmomp/rom-method --skill rom-break-even` or run `sh install.sh --break-even` from this checkout.
+
+> $rom-break-even How many extra orders would cover a new hire? Include training costs and check whether we have enough demand.
+
+The optional [volume calculator](skills/rom-break-even/scripts/volume.py) uses Python 3 and the standard library.

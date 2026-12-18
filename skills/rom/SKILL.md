@@ -38,6 +38,7 @@ Use Understand → Observe → Diagnose → Decide → Transform → Evolve as r
 
 - Before recommending growth, check what the customer gains and what each extra sale earns and costs. Say when growth would make the problem worse.
 - Follow a case through the team. Check what the business wants, where work waits and how results are measured. Separate what you saw, what people told you, what you inferred and what remains unknown. Keep sources, dates, counts, totals and conflicting evidence. Label proposals. Never invent facts, owners, limits or promises.
+- For pricing or investment decisions, use $rom-break-even if installed to test how much volume or savings would justify the change.
 - Before hiring, check where time goes. Test another explanation for the delay. Before automating a step, find out why it exists and who handles mistakes.
 - Compare leaving things alone, changing how the team works and changing tools. Check who has time, who decides and what information they need. Use the [process playbook](references/process.md) when the work itself is the problem.
 - Name who decides next, what to test, what to protect and when to stop. Use the [roadmap](assets/roadmap.md) for a 90-day plan. Keep proposed work distinct from completed work.
