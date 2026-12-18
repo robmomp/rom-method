@@ -38,4 +38,5 @@ if ! mv "$stage/$name" "$dest"; then
   exit 1
 fi
 rmdir "$stage"
-echo "Installed $dest. Start a new session and use \$$name."
+echo "Installed $dest."
+echo "In an assistant that reads $root, start a new session and ask it to use the $name skill."

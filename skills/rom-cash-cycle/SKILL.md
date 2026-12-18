@@ -1,6 +1,6 @@
 ---
 name: rom-cash-cycle
-description: Forecast operating cash and working capital when sales grow, invoices are paid late or inventory and supplier terms change. Use for cash conversion cycles, funding gaps and timing decisions before accepting orders or expanding.
+description: Use Rom Cash Cycle to forecast cash, the cash conversion cycle and working capital, test payment terms and stock levels, and find funding gaps before accepting orders or expanding.
 ---
 
 # Rom Cash Cycle
@@ -24,7 +24,7 @@ Operating working capital = stock + trade receivables − trade payables. With s
 
 Collect opening unrestricted cash, aged invoices and bills, inventory, credit mix, actual payment lags, planned orders, margin and dated outflows. Keep confirmed commitments separate from proposals. Use a dated cash schedule for real decisions, including payroll, taxes, debt, capital spending and committed funding. Reconcile to bank balances. Check daily lows near large payments even when month ends are positive.
 
-For a simplified 12-month scenario run from the skill folder:
+For a simplified 12-month scenario, use the cash equation below or run this optional calculator from the skill folder. Without a calculator, show the receipts and payments by date and flag any periods you cannot verify.
 
 `python3 scripts/cash.py OPENING_CASH BASE_MONTH_SALES MONTHLY_GROWTH_PCT GROSS_MARGIN_PCT MONTHLY_EXPENSES STOCK_DAYS COLLECTION_DAYS SUPPLIER_DAYS`
 
@@ -36,4 +36,4 @@ Monthly operating profit = sales × gross margin − monthly expenses. Closing c
 
 Compare the base case with slower collections and practical alternatives. Hold other drivers constant first. Check stockouts, early payment discounts, supplier consent and lost sales. Find the first period below reserve and maximum gap across periods. Test a range of growth rates and report the highest tested rate meeting the cash floor, horizon and step size. Do not extrapolate indefinitely or assume faster growth always consumes cash.
 
-Use $rom-break-even for profitability and $rom-queue for delivery capacity if installed. Give the next decision, who can make it, the evidence needed and the date to review actual receipts. Never assume borrowing is available or recommend unagreed late payments.
+When available, use Rom Break-even (`rom-break-even`) for profitability and Rom Queue (`rom-queue`) for delivery capacity. Give the next decision, who can make it, the evidence needed and the date to review actual receipts. Never assume borrowing is available or recommend unagreed late payments.
